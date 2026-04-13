@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Metode SAW — Kelompok 1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header-wrap">
+            <img src="logo.jpg" alt="Logo Polindra" class="header-logo">
+            <div class="header-text">
+                <h1>Sistem Pendukung Keputusan <span>·</span> Metode SAW</h1>
+                <div class="subtitle">
+                    <strong>Simple Additive Weighting (SAW)</strong> — Pemilihan Motor Terbaik<br>
+                    Program Studi D4 Sistem Informasi Kota Cerdas · Politeknik Negeri Indramayu<br>
+                    <em>Deployed by Sahid Triambudhi, S.T., M.M.S.I.</em>
+                </div>
+            </div>
+            <div class="header-badge">⚙ SAW Engine</div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <button onclick="downloadTemplate()">⬇ Download Template</button>
+            <label class="btn-upload">
+                ⬆ Upload Template
+                <input type="file" id="fileUpload" accept=".xlsx, .xls" onchange="uploadTemplate(event)" style="display:none;">
+            </label>
+
+            <div id="dynamicTools" style="display:none;">
+                <button id="btnHitung" onclick="processSAW()" class="btn-primary" disabled>
+                    ⚙ Hitung Hasil SAW
+                </button>
+                <button onclick="tambahKriteria()">＋ Add Kriteria</button>
+                <button onclick="tambahAlternatif()">＋ Add Alternatif</button>
+                <button onclick="resetData()" class="btn-danger">↺ Reset Data</button>
+            </div>
+        </div>
+
+        <!-- LOADING BAR -->
+        <div id="loadingBarContainer" style="display:none; margin-bottom:20px;">
+            <p>Memproses Perhitungan SAW...</p>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- TABLE & RESULT -->
+        <div id="dataTableContainer">
+            <p class="placeholder-text">Silakan upload template Excel (.xlsx) atau download template terlebih dahulu.</p>
+        </div>
+
+        <div id="resultContainer"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="table.js"></script>
+    <script src="saw.js"></script>
+    <script src="excel.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
